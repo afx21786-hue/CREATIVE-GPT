@@ -72,7 +72,7 @@ export default function Home() {
               <Link href={`/shop/${shop.id}`}>
                 <a className="group block h-full">
                   <div className="glass-card rounded-3xl overflow-hidden h-full flex flex-col transition-all duration-300 group-hover:-translate-y-2">
-                    {/* Image */}
+                    {/* Image with Logo Overlay */}
                     <div className="relative h-64 overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity" />
                       <img 
@@ -80,6 +80,15 @@ export default function Home() {
                         alt={shop.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
+                      {/* Logo */}
+                      <div className="absolute top-4 left-4 z-20 w-12 h-12 rounded-full border-2 border-white/30 overflow-hidden bg-black/60 backdrop-blur-sm group-hover:scale-110 group-hover:border-primary transition-all duration-300 shadow-lg">
+                        <img 
+                          src={shop.logo} 
+                          alt={`${shop.name} logo`}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {/* Rating Badge */}
                       <div className="absolute top-4 right-4 z-20 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 border border-white/10">
                         <Star className="w-3 h-3 text-primary fill-primary" />
                         <span className="text-xs font-bold">{shop.rating}</span>
