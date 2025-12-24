@@ -1,16 +1,20 @@
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { MOCK_PRODUCTS, MOCK_SHOPS } from "@/lib/data";
-import { Link, useRoute } from "wouter";
+import { Link, useRoute, useLocation } from "wouter";
 import { Star, Heart, Share2, Minus, Plus, ArrowLeft } from "lucide-react";
 import { useState } from "react";
+import { useCart } from "@/context/CartContext";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 export default function ProductPage() {
   const [match, params] = useRoute("/product/:id");
+  const [, navigate] = useLocation();
   const productId = params?.id;
   const product = MOCK_PRODUCTS.find(p => p.id === productId);
   const shop = product ? MOCK_SHOPS.find(s => s.id === product.shopId) : null;
+  const { addToCart } = useCart();
   
   const [selectedSize, setSelectedSize] = useState(product?.sizes[0]);
   const [selectedColor, setSelectedColor] = useState(product?.colors[0]);
@@ -126,7 +130,22 @@ export default function ProductPage() {
                   <span className="w-8 text-center font-bold">{quantity}</span>
                   <button onClick={() => setQuantity(quantity + 1)} className="p-2 hover:text-primary"><Plus className="w-4 h-4" /></button>
                 </div>
-                <Button className="flex-1 h-14 rounded-full text-lg font-bold bg-white text-black hover:bg-primary hover:text-black transition-all hover:scale-[1.02] active:scale-[0.98]">
+                <Button 
+                  onClick={() => {
+                    addToCart({
+                      productId: product.id,
+                      shopId: product.shopId,
+                      name: product.name,
+                      price: product.price,
+                      image: product.images[0],
+                      size: selectedSize,
+                      color: selectedColor,
+                      quantity
+                    });
+                    toast.success(`Added ${quantity}x ${product.name} to cart`);
+                  }}
+                  className="flex-1 h-14 rounded-full text-lg font-bold bg-white text-black hover:bg-primary hover:text-black transition-all hover:scale-[1.02] active:scale-[0.98]"
+                >
                   Add to Cart - ${(product.price * quantity).toFixed(2)}
                 </Button>
                 <Button size="icon" variant="outline" className="h-14 w-14 rounded-full border-white/20 hover:bg-white/10">

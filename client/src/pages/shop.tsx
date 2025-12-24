@@ -4,12 +4,15 @@ import { MOCK_SHOPS, MOCK_PRODUCTS } from "@/lib/data";
 import { Link, useRoute } from "wouter";
 import { Star, Filter, Heart } from "lucide-react";
 import { motion } from "framer-motion";
+import { useCart } from "@/context/CartContext";
+import { toast } from "sonner";
 
 export default function ShopPage() {
   const [match, params] = useRoute("/shop/:id");
   const shopId = params?.id;
   const shop = MOCK_SHOPS.find(s => s.id === shopId);
   const products = MOCK_PRODUCTS.filter(p => p.shopId === shopId);
+  const { addToCart } = useCart();
 
   if (!shop) {
     return (
@@ -91,7 +94,23 @@ export default function ShopPage() {
                       </Button>
                     </div>
                     <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                      <Button className="w-full bg-white text-black hover:bg-primary hover:text-black font-bold text-xs h-9">
+                      <Button 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          addToCart({
+                            productId: product.id,
+                            shopId: product.shopId,
+                            name: product.name,
+                            price: product.price,
+                            image: product.images[0],
+                            size: product.sizes[0],
+                            color: product.colors[0],
+                            quantity: 1
+                          });
+                          toast.success(`Added ${product.name} to cart`);
+                        }}
+                        className="w-full bg-white text-black hover:bg-primary hover:text-black font-bold text-xs h-9"
+                      >
                         Quick Add
                       </Button>
                     </div>

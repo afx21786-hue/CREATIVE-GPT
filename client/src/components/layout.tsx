@@ -3,10 +3,12 @@ import { ShoppingBag, User, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/context/CartContext";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { items } = useCart();
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-black">
@@ -24,7 +26,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
             <Link href="/cart" className="relative group">
               <ShoppingBag className="w-5 h-5 group-hover:text-primary transition-colors" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full animate-pulse" />
+              {items.length > 0 && (
+                <span className="absolute -top-2 -right-2 bg-primary text-black text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {items.length}
+                </span>
+              )}
             </Link>
             <Link href="/profile" className="hover:text-primary transition-colors">
               <User className="w-5 h-5" />
