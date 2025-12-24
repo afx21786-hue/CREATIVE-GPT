@@ -1,0 +1,236 @@
+You are a top-tier full-stack developer and modern Gen-Z UI/UX designer creating a premium neon-accented fashion e-commerce platform called DRIPDEN.
+
+DripDen should feel like:
+
+A Gen-Z fashion startup
+
+A luxury streetwear marketplace
+
+Clean, bold, trendy, and confident
+
+Neon accents — not cyberpunk, not sci-fi
+
+🧠 CORE CONCEPT (KEY DIFFERENTIATOR)
+
+DripDen is a multi-shop fashion marketplace.
+
+🚨 CRITICAL RULE
+❌ Do NOT show product cards on the main shop page
+✅ Show SHOP CARDS ONLY
+
+Users:
+
+Discover shops
+
+Enter a shop
+
+Browse that shop’s products
+
+Everything else works like a normal professional e-commerce website.
+
+🎨 VISUAL IDENTITY (NEON BUT CLEAN)
+🌈 Color Style
+
+Base colors:
+
+Soft black / dark gray / off-white
+
+Neon accents (used sparingly):
+
+Neon green 💚
+
+Neon pink 💖
+
+Neon purple 💜
+
+Electric blue 💙
+
+No glitch effects
+
+No sci-fi grids
+
+No cyberpunk imagery
+
+🔤 Typography
+
+Modern sans-serif
+
+Bold headings
+
+Clean readable body text
+
+Subtle neon underline or glow on hover only
+
+✨ UI FEEL
+
+Rounded cards
+
+Smooth hover animations
+
+Soft neon glow (low intensity)
+
+Glass-like cards (very subtle)
+
+Feels like:
+
+Instagram shop
+
+Nike / Zara / Hypebeast
+
+Startup-level polish
+
+🏠 HOMEPAGE
+Hero Section
+
+Bold headline:
+
+“Discover the Drip.”
+
+Sub-text:
+
+“Explore exclusive fashion shops curated for the new generation.”
+
+CTA buttons:
+
+Explore Shops
+
+Join DripDen
+
+Clean layout, no visual noise
+
+Featured Shops
+
+Neon-outlined SHOP CARDS
+
+Each card includes:
+
+Shop logo or banner
+
+Shop name
+
+Short description
+
+Rating
+
+“Enter Shop” button
+
+🏪 SHOP DISCOVERY PAGE (MAIN PAGE)
+SHOP CARDS ONLY
+
+Each shop card:
+
+Rounded modern card
+
+Light neon border on hover
+
+Shop logo
+
+Category tags
+
+Rating
+
+Enter Shop CTA
+
+Filters
+
+Category
+
+Trending
+
+New Shops
+
+Top Rated
+
+🛍️ INDIVIDUAL SHOP PAGE
+
+Feels like a brand page, not a tech page.
+
+Clean shop banner
+
+Shop bio
+
+Ratings & reviews
+
+Product grid (standard product cards)
+
+Wishlist & Add to Cart
+
+📦 PRODUCT PAGE
+
+Large product images
+
+Clean price display
+
+Size & color selectors
+
+Add to cart button with neon hover
+
+Buy now CTA
+
+Reviews section
+
+🛒 CART & CHECKOUT
+
+Simple and elegant
+
+Clear price breakdown
+
+Smooth transitions
+
+Checkout ready for Stripe integration
+
+👤 AUTHENTICATION (FIREBASE)
+
+Firebase Auth
+
+Email & Password
+
+Google Sign-In
+
+Clean neon-accented login & signup pages
+
+Protected routes
+
+🧑‍💼 USER PROFILE
+
+Order history
+
+Wishlist
+
+Saved addresses
+
+Profile settings
+
+Logout
+
+⚙️ TECH STACK
+
+Frontend: React / Next.js
+
+Styling: Tailwind CSS
+
+Animations: Framer Motion (minimal)
+
+Backend: Firebase (Auth, Firestore, Storage)
+
+🎯 UX GOALS
+
+Easy navigation
+
+Clean browsing
+
+Shop-first discovery
+
+Premium fashion marketplace feel
+
+Mobile-first experience
+
+🚀 FINAL RESULT
+
+Deliver a clean, modern, neon-accented Gen-Z fashion marketplace where:
+
+Shops are the focus
+
+Design is bold but minimal
+
+The platform feels professional, trendy, and scalable
