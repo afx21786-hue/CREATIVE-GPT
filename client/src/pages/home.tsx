@@ -70,9 +70,9 @@ export default function Home() {
               transition={{ delay: index * 0.1 }}
             >
               <Link href={`/shop/${shop.id}`} className="group block h-full">
-                  <div className="glass-card rounded-3xl overflow-hidden h-full flex flex-col transition-all duration-300 group-hover:-translate-y-2">
+                  <div className="glass-card rounded-2xl overflow-hidden flex flex-col transition-all duration-300 group-hover:-translate-y-2">
                     {/* Image with Logo Overlay */}
-                    <div className="relative h-64 overflow-hidden">
+                    <div className="relative h-40 overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity" />
                       <img 
                         src={shop.image} 
@@ -80,7 +80,7 @@ export default function Home() {
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       {/* Logo */}
-                      <div className="absolute top-4 left-4 z-20 w-12 h-12 rounded-full border-2 border-white/30 overflow-hidden bg-black/60 backdrop-blur-sm group-hover:scale-110 group-hover:border-primary transition-all duration-300 shadow-lg">
+                      <div className="absolute top-3 left-3 z-20 w-10 h-10 rounded-full border-2 border-white/30 overflow-hidden bg-black/60 backdrop-blur-sm group-hover:scale-110 group-hover:border-primary transition-all duration-300 shadow-lg">
                         <img 
                           src={shop.logo} 
                           alt={`${shop.name} logo`}
@@ -88,32 +88,23 @@ export default function Home() {
                         />
                       </div>
                       {/* Rating Badge */}
-                      <div className="absolute top-4 right-4 z-20 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 border border-white/10">
-                        <Star className="w-3 h-3 text-primary fill-primary" />
+                      <div className="absolute top-3 right-3 z-20 bg-black/50 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 border border-white/10">
+                        <Star className="w-2.5 h-2.5 text-primary fill-primary" />
                         <span className="text-xs font-bold">{shop.rating}</span>
                       </div>
                     </div>
 
                     {/* Content */}
-                    <div className="p-6 flex flex-col flex-grow">
-                      <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-heading font-bold text-xl group-hover:text-primary transition-colors">{shop.name}</h3>
-                      </div>
-                      <p className="text-muted-foreground text-sm mb-6 flex-grow line-clamp-2">
-                        {shop.description}
-                      </p>
+                    <div className="p-4 flex flex-col flex-grow">
+                      <h3 className="font-heading font-bold text-lg group-hover:text-primary transition-colors mb-3">{shop.name}</h3>
                       
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {shop.tags.map(tag => (
-                          <span key={tag} className="text-[10px] uppercase tracking-wider border border-white/10 px-2 py-1 rounded-full text-white/60">
+                      <div className="flex flex-wrap gap-1.5">
+                        {shop.tags.slice(0, 2).map(tag => (
+                          <span key={tag} className="text-[9px] uppercase tracking-wider border border-white/10 px-2 py-0.5 rounded-full text-white/60">
                             {tag}
                           </span>
                         ))}
                       </div>
-
-                      <Button className="w-full bg-white/5 hover:bg-primary hover:text-black border border-white/10 text-white font-semibold transition-all group-hover:neon-border-green">
-                        Enter Shop
-                      </Button>
                     </div>
                   </div>
               </Link>
