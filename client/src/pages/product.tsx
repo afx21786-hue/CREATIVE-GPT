@@ -29,10 +29,8 @@ export default function ProductPage() {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8">
-        <Link href={`/shop/${shop.id}`}>
-          <a className="inline-flex items-center text-sm text-muted-foreground hover:text-white mb-8 transition-colors">
-            <ArrowLeft className="w-4 h-4 mr-2" /> Back to {shop.name}
-          </a>
+        <Link href={`/shop/${shop.id}`} className="inline-flex items-center text-sm text-muted-foreground hover:text-white mb-8 transition-colors">
+          <ArrowLeft className="w-4 h-4 mr-2" /> Back to {shop.name}
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">

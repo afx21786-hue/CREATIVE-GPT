@@ -78,8 +78,7 @@ export default function ShopPage() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.05 }}
             >
-              <Link href={`/product/${product.id}`}>
-                <a className="group block">
+              <Link href={`/product/${product.id}`} className="group block">
                   <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-white/5 mb-4">
                     <img 
                       src={product.images[0]} 
@@ -101,7 +100,6 @@ export default function ShopPage() {
                     <h3 className="font-bold text-lg leading-tight mb-1 group-hover:text-primary transition-colors">{product.name}</h3>
                     <p className="text-muted-foreground">${product.price}</p>
                   </div>
-                </a>
               </Link>
             </motion.div>
           ))}

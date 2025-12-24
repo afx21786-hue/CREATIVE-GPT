@@ -69,8 +69,7 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <Link href={`/shop/${shop.id}`}>
-                <a className="group block h-full">
+              <Link href={`/shop/${shop.id}`} className="group block h-full">
                   <div className="glass-card rounded-3xl overflow-hidden h-full flex flex-col transition-all duration-300 group-hover:-translate-y-2">
                     {/* Image with Logo Overlay */}
                     <div className="relative h-64 overflow-hidden">
@@ -117,7 +116,6 @@ export default function Home() {
                       </Button>
                     </div>
                   </div>
-                </a>
               </Link>
             </motion.div>
           ))}

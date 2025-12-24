@@ -13,29 +13,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/">
-            <a className="font-heading font-black text-2xl tracking-tighter hover:text-primary transition-colors duration-300">
-              DRIP<span className="text-primary">DEN</span>
-            </a>
+          <Link href="/" className="font-heading font-black text-2xl tracking-tighter hover:text-primary transition-colors duration-300">
+            DRIP<span className="text-primary">DEN</span>
           </Link>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
-            <Link href="/">
-              <a className={cn("text-sm font-medium hover:text-primary transition-colors", location === "/" && "text-primary")}>
-                Discover
-              </a>
+            <Link href="/" className={cn("text-sm font-medium hover:text-primary transition-colors", location === "/" && "text-primary")}>
+              Discover
             </Link>
-            <Link href="/cart">
-              <a className="relative group">
-                <ShoppingBag className="w-5 h-5 group-hover:text-primary transition-colors" />
-                <span className="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full animate-pulse" />
-              </a>
+            <Link href="/cart" className="relative group">
+              <ShoppingBag className="w-5 h-5 group-hover:text-primary transition-colors" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full animate-pulse" />
             </Link>
-            <Link href="/profile">
-              <a className="hover:text-primary transition-colors">
-                <User className="w-5 h-5" />
-              </a>
+            <Link href="/profile" className="hover:text-primary transition-colors">
+              <User className="w-5 h-5" />
             </Link>
             <Button className="bg-white text-black hover:bg-primary hover:text-black font-bold rounded-full px-6">
               Join
@@ -54,14 +46,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="md:hidden absolute top-16 left-0 right-0 bg-background border-b border-white/10 p-4 flex flex-col gap-4 animate-in slide-in-from-top-5">
-            <Link href="/">
-              <a className="block py-2 text-lg font-medium" onClick={() => setIsMobileMenuOpen(false)}>Discover</a>
+            <Link href="/" className="block py-2 text-lg font-medium" onClick={() => setIsMobileMenuOpen(false)}>
+              Discover
             </Link>
-            <Link href="/cart">
-              <a className="block py-2 text-lg font-medium" onClick={() => setIsMobileMenuOpen(false)}>Cart</a>
+            <Link href="/cart" className="block py-2 text-lg font-medium" onClick={() => setIsMobileMenuOpen(false)}>
+              Cart
             </Link>
-            <Link href="/profile">
-              <a className="block py-2 text-lg font-medium" onClick={() => setIsMobileMenuOpen(false)}>Profile</a>
+            <Link href="/profile" className="block py-2 text-lg font-medium" onClick={() => setIsMobileMenuOpen(false)}>
+              Profile
             </Link>
             <Button className="w-full bg-primary text-black font-bold">
               Join DripDen
@@ -86,24 +78,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div>
             <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-white/50">Shop</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">New Arrivals</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Best Sellers</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Brands</a></li>
+              <li><span className="cursor-pointer hover:text-primary transition-colors">New Arrivals</span></li>
+              <li><span className="cursor-pointer hover:text-primary transition-colors">Best Sellers</span></li>
+              <li><span className="cursor-pointer hover:text-primary transition-colors">Brands</span></li>
             </ul>
           </div>
           <div>
             <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-white/50">Support</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">Help Center</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Returns</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Contact</a></li>
+              <li><span className="cursor-pointer hover:text-primary transition-colors">Help Center</span></li>
+              <li><span className="cursor-pointer hover:text-primary transition-colors">Returns</span></li>
+              <li><span className="cursor-pointer hover:text-primary transition-colors">Contact</span></li>
             </ul>
           </div>
           <div>
             <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-white/50">Legal</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">Privacy</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Terms</a></li>
+              <li><span className="cursor-pointer hover:text-primary transition-colors">Privacy</span></li>
+              <li><span className="cursor-pointer hover:text-primary transition-colors">Terms</span></li>
             </ul>
           </div>
         </div>
